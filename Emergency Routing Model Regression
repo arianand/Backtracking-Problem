@@ -1,0 +1,40 @@
+import pandas as pd
+import json
+import numpy as np
+
+np.random.seed(42)
+
+with open('scenario_datasets.json', 'r') as file:
+    scenario_data = json.load(file)
+
+print(type(scenario_data))
+
+print(len(scenario_data))
+
+print(scenario_data)
+
+#Small scenario Extractions
+small_grid_scenario = scenario_data["small_reference_scenarios"]
+
+print("Number of scenarios:", len(small_grid_scenario))
+
+for scenario in small_grid_scenario:
+    print(scenario["scenario"])
+
+##Format to put in rows and columns
+records = []
+
+for scenario in small_grid_scenario:
+    for edge in scenario["edges"]:
+        for profile in edge["profile"]:
+            records.append({
+                "scenario": scenario["scenario"],
+                "road_id": edge["from"] + "-" + edge["to"],
+                "time_of_day": (8*60) + profile["start_min"],
+                "travel_time_min": profile["travel_min"]
+            })
+
+df = pd.DataFrame(records)
+
+print(df.head(10))
+print("Total Records: ", len(df))
