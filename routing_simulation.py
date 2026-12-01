@@ -41,6 +41,16 @@ BASE_ROADS = [
     ("A", "B", 2.0),
     ("B", "C", 1.0),
 ]
+GRID_SIZE = 5
+GRID_START = "I0_0"
+GRID_DESTINATION = f"I{GRID_SIZE - 1}_{GRID_SIZE - 1}"
+GRID_PEAK_EDGES = {
+    ("I2_1", "I2_2"),
+    ("I2_2", "I2_1"),
+    ("I2_2", "I2_3"),
+    ("I2_3", "I2_2"),
+}
+GRID_SPECIAL_EDGE = ("I2_2", "I2_3")
 
 
 def rounded(value: float) -> float:
@@ -68,10 +78,20 @@ def make_scenario(
     peak_extra: float = 0.0,
     mid_trip_only: bool = False,
     closure: bool = False,
+    roads: list[tuple[str, str, float]] | None = None,
+    start: str = START,
+    destination: str = DESTINATION,
+    network_name: str = "small_demo",
+    peak_edges: set[tuple[str, str]] | None = None,
+    special_edge: tuple[str, str] = ("B", "D"),
 ) -> dict[str, Any]:
     """Build one scenario on the common graph, changing only edge profiles."""
+    """Build one traffic scenario on a supplied, fixed road topology."""
+    roads = BASE_ROADS if roads is None else roads
+    peak_edges = {("B", "D"), ("C", "D")} if peak_edges is None else peak_edges
     edges: list[dict[str, Any]] = []
     for source, target, free_flow in BASE_ROADS:
+    for source, target, free_flow in roads:
         base = rounded(free_flow * scale)
         edge: dict[str, Any] = {
             "from": source,
@@ -81,19 +101,27 @@ def make_scenario(
 
         # The peak scenario changes travel time on selected roads after 08:05.
         if not mid_trip_only and not closure and target == "D" and source in {"B", "C"}:
+        if not mid_trip_only and not closure and (source, target) in peak_edges:
             edge["profile"] = make_step_profile(base, base + peak_extra)
 
         if mid_trip_only and (source, target) == ("B", "D"):
             # The main illustrative change: B->D rises from 2 to 8 minutes.
             edge["profile"] = make_step_profile(2.0, 8.0)
+        if mid_trip_only and (source, target) == special_edge:
+            # The selected corridor rises from 2 to 8 minutes at 08:05.
+            edge["profile"] = make_step_profile(free_flow, 8.0)
 
         if closure and (source, target) == ("B", "D"):
             # A vehicle reaching B->D during the closure queues at its entrance.
             edge["profile"] = make_step_profile(2.0)
+        if closure and (source, target) == special_edge:
+            # A vehicle reaching the affected road during closure queues there.
+            edge["profile"] = make_step_profile(free_flow)
             edge["closure"] = {
                 "closed_from_min": 5.0,
                 "reopens_at_min": 9.0,
                 "free_flow_min": 2.0,
+                "free_flow_min": free_flow,
                 "behavior": "wait_at_edge_entrance_until_open",
             }
 
@@ -102,9 +130,12 @@ def make_scenario(
     return {
         "scenario": name,
         "description": description,
+        "network": network_name,
         "time_units": "minutes after 08:00",
         "start": START,
         "destination": DESTINATION,
+        "start": start,
+        "destination": destination,
         "departure_min": DEPARTURE_MINUTE,
         "nodes": sorted({node for edge in edges for node in (edge["from"], edge["to"])}),
         "edges": edges,
@@ -143,6 +174,83 @@ def build_scenarios() -> list[dict[str, Any]]:
             "B->D is closed from 08:05 to 08:09; vehicles reaching it queue until reopening.",
             scale=1.0,
             closure=True,
+        ),
+    ]
+
+
+def make_grid_roads(size: int) -> list[tuple[str, str, float]]:
+    """Make a bidirectional square grid; horizontal roads take 2, vertical 2.5 min."""
+    roads: list[tuple[str, str, float]] = []
+    for row in range(size):
+        for col in range(size):
+            here = f"I{row}_{col}"
+            if col + 1 < size:
+                right = f"I{row}_{col + 1}"
+                roads.extend([(here, right, 2.0), (right, here, 2.0)])
+            if row + 1 < size:
+                below = f"I{row + 1}_{col}"
+                roads.extend([(here, below, 2.5), (below, here, 2.5)])
+    return roads
+
+
+def build_grid_scenarios(size: int = GRID_SIZE) -> list[dict[str, Any]]:
+    """Create larger-network counterparts to the small correctness scenarios."""
+    roads = make_grid_roads(size)
+    start = "I0_0"
+    destination = f"I{size - 1}_{size - 1}"
+    peak_edges = {
+        (f"I{size // 2}_{size // 2 - 1}", f"I{size // 2}_{size // 2}"),
+        (f"I{size // 2}_{size // 2}", f"I{size // 2}_{size // 2 - 1}"),
+        (f"I{size // 2}_{size // 2}", f"I{size // 2}_{size // 2 + 1}"),
+        (f"I{size // 2}_{size // 2 + 1}", f"I{size // 2}_{size // 2}"),
+    }
+    special_edge = (
+        f"I{size // 2}_{size // 2}",
+        f"I{size // 2}_{size // 2 + 1}",
+    )
+    shared = {
+        "roads": roads,
+        "start": start,
+        "destination": destination,
+        "network_name": f"grid_{size}x{size}",
+        "peak_edges": peak_edges,
+        "special_edge": special_edge,
+    }
+    return [
+        make_scenario(
+            "light_traffic",
+            "Low overall travel times with a small increase on central roads at 08:05.",
+            scale=0.75,
+            peak_extra=0.5,
+            **shared,
+        ),
+        make_scenario(
+            "normal_traffic",
+            "Baseline travel times with moderate congestion beginning on central roads at 08:05.",
+            scale=1.0,
+            peak_extra=2.0,
+            **shared,
+        ),
+        make_scenario(
+            "heavy_traffic",
+            "Higher travel times with a larger congestion increase on central roads at 08:05.",
+            scale=1.5,
+            peak_extra=4.0,
+            **shared,
+        ),
+        make_scenario(
+            "mid_trip_congestion",
+            "One central road rises from 2 to 8 minutes at 08:05; alternate grid routes remain available.",
+            scale=1.0,
+            mid_trip_only=True,
+            **shared,
+        ),
+        make_scenario(
+            "fifo_road_closure",
+            "One central road is closed from 08:05 to 08:09; arrivals queue at its entrance.",
+            scale=1.0,
+            closure=True,
+            **shared,
         ),
     ]
 
@@ -372,16 +480,27 @@ def layered_stress_graph(layers: int = 10, width: int = 4) -> dict[str, Any]:
         pairs.extend((u, v) for u in left for v in right)
     pairs.extend((node, "D") for node in layer_nodes[-1])
 
+def grid_stress_graph(size: int = 8) -> dict[str, Any]:
+    """Create a larger bidirectional grid with many possible simple routes."""
+    roads = make_grid_roads(size)
+    nodes = [f"I{row}_{col}" for row in range(size) for col in range(size)]
     edges = [
         {"from": source, "to": target, "profile": make_step_profile(1.0)}
         for source, target in pairs
+        {"from": source, "to": target, "profile": make_step_profile(minutes)}
+        for source, target, minutes in roads
     ]
     return {
         "scenario": f"scale_layers_{layers}_width_{width}",
         "description": "Layered DAG for a controlled backtracking scale comparison.",
+        "scenario": "backtracking_grid_scale_test",
+        "description": f"{size}x{size} bidirectional grid for a capped backtracking comparison.",
+        "network": f"grid_{size}x{size}",
         "time_units": "minutes after 08:00",
         "start": "S",
         "destination": "D",
+        "start": "I0_0",
+        "destination": f"I{size - 1}_{size - 1}",
         "departure_min": DEPARTURE_MINUTE,
         "nodes": nodes,
         "edges": edges,
@@ -417,6 +536,9 @@ def repeated_call(
 
 
 def run_scenario(dataset: dict[str, Any], repeats: int = 5) -> list[dict[str, Any]]:
+def run_scenario(
+    dataset: dict[str, Any], repeats: int = 5, include_backtracking: bool = True
+) -> list[dict[str, Any]]:
     errors = fifo_violations(dataset)
     if errors:
         raise ValueError(f"{dataset['scenario']} failed FIFO validation: {errors}")
@@ -447,6 +569,7 @@ def run_scenario(dataset: dict[str, Any], repeats: int = 5) -> list[dict[str, An
     static_row["timing_repeats"] = repeats
     rows.append(static_row)
 
+    if include_backtracking:
     (bt_path, bt_arrival, bt_stats), bt_seconds = repeated_call(
         backtracking, repeats, graph, start, destination, departure
     )
@@ -455,6 +578,14 @@ def run_scenario(dataset: dict[str, Any], repeats: int = 5) -> list[dict[str, An
     bt_row["complete"] = bt_stats["complete"]
     bt_row["timing_repeats"] = repeats
     rows.append(bt_row)
+        (bt_path, bt_arrival, bt_stats), bt_seconds = repeated_call(
+            backtracking, repeats, graph, start, destination, departure
+        )
+        bt_row = result_row(dataset, "backtracking", bt_path, bt_arrival, bt_seconds)
+        bt_row["recursive_calls"] = bt_stats["recursive_calls"]
+        bt_row["complete"] = bt_stats["complete"]
+        bt_row["timing_repeats"] = repeats
+        rows.append(bt_row)
 
     return rows
 
@@ -464,6 +595,7 @@ def result_row(
 ) -> dict[str, Any]:
     return {
         "scenario": dataset["scenario"],
+        "network": dataset.get("network", "unspecified"),
         "algorithm": algorithm,
         "path": "->".join(path),
         "arrival_min": arrival if math.isfinite(arrival) else "",
@@ -502,6 +634,7 @@ def main() -> None:
         "--scale-test",
         action="store_true",
         help="also run Dijkstra and capped backtracking on a branching larger graph",
+        help="also run Dijkstra and capped backtracking on an 8x8 road grid",
     )
     parser.add_argument(
         "--backtracking-call-limit",
@@ -519,8 +652,17 @@ def main() -> None:
 
     output_dir = Path(__file__).resolve().parent
     scenarios = build_scenarios()
+    small_scenarios = build_scenarios()
+    grid_scenarios = build_grid_scenarios()
+    scale_dataset = grid_stress_graph(size=8)
+    all_datasets = {
+        "small_reference_scenarios": small_scenarios,
+        "larger_grid_scenarios": grid_scenarios,
+        "backtracking_scale_test": scale_dataset,
+    }
     data_path = output_dir / "scenario_datasets.json"
     data_path.write_text(json.dumps(scenarios, indent=2), encoding="utf-8")
+    data_path.write_text(json.dumps(all_datasets, indent=2), encoding="utf-8")
     print(f"Wrote shared scenario inputs: {data_path}")
 
     if args.generate_only:
@@ -536,10 +678,29 @@ def main() -> None:
                 f"  {row['algorithm']}: {row['path'] or 'no route'}; "
                 f"arrival {row['arrival_clock']}; "
                 f"runtime {row['runtime_seconds']:.6f}s"
+    repeats = max(1, args.repeats)
+    for group_name, group_scenarios in (
+        ("small_reference_scenarios", small_scenarios),
+        ("larger_grid_scenarios", grid_scenarios),
+    ):
+        for dataset in group_scenarios:
+            include_backtracking = group_name == "small_reference_scenarios"
+            scenario_rows = run_scenario(
+                dataset, repeats=repeats, include_backtracking=include_backtracking
             )
+            rows.extend(scenario_rows)
+            print(f"\n{dataset['network']} / {dataset['scenario']}: {dataset['description']}")
+            print("  FIFO profile check: passed")
+            for row in scenario_rows:
+                print(
+                    f"  {row['algorithm']}: {row['path'] or 'no route'}; "
+                    f"arrival {row['arrival_clock']}; "
+                    f"median runtime {row['runtime_seconds']:.6f}s"
+                )
 
     if args.scale_test:
         large = layered_stress_graph()
+        large = scale_dataset
         scale_path = output_dir / "scale_test_graph.json"
         scale_path.write_text(json.dumps(large, indent=2), encoding="utf-8")
         graph = build_graph(large)
@@ -582,6 +743,7 @@ def main() -> None:
         scale_rows.append(bt_row)
         rows.extend(scale_rows)
         print(f"\nScale test graph: {len(large['nodes'])} vertices, {len(large['edges'])} edges")
+        print(f"\nScale test graph: {len(large['nodes'])} vertices, {len(large['edges'])} directed roads")
         print(f"  Backtracking explored {bt_result[2]['recursive_calls']} recursive calls.")
         print(f"  Backtracking complete: {bt_result[2]['complete']}")
 
