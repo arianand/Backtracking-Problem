@@ -1,25 +1,14 @@
 import pandas as pd
 import json
 import numpy as np
-
 np.random.seed(42)
+
 
 with open('scenario_datasets.json', 'r') as file:
     scenario_data = json.load(file)
 
-print(type(scenario_data))
-
-print(len(scenario_data))
-
-print(scenario_data)
-
 #Small scenario Extractions
 small_grid_scenario = scenario_data["small_reference_scenarios"]
-
-print("Number of scenarios:", len(small_grid_scenario))
-
-for scenario in small_grid_scenario:
-    print(scenario["scenario"])
 
 ##Format to put in rows and columns
 records = []
@@ -36,5 +25,132 @@ for scenario in small_grid_scenario:
 
 df = pd.DataFrame(records)
 
-print(df.head(10))
-print("Total Records: ", len(df))
+# Assumed road distances measured in Kilometers
+road_distances = {
+    "S-A": 2.0,
+    "A-D": 4.0,
+    "S-B": 3.0,
+    "B-D": 2.0,
+    "S-C": 4.0,
+    "C-D": 2.0,
+    "A-B": 2.0,
+    "B-C": 1.0
+}
+
+#Adding the road distances to road frames
+df["distance_km"] = df["road_id"].map(road_distances)
+
+#Not real traffic density in vehicles per Km but an assumption
+traffic_density = {
+    "light_traffic": 10,
+    "normal_traffic": 35,
+    "heavy_traffic": 65,
+    "mid_trip_congestion": 45,
+    "fifo_road_closure": 45
+}
+
+#Traffic density column
+df["traffic_density"] = df["scenario"].map(traffic_density)
+
+df.loc[
+    (df["scenario"] == "mid_trip_congestion") &
+    (df["road_id"] == "B-D") &
+    (df["time_of_day"] >= 485),
+    "traffic_density"
+] = 85
+
+#Adding Column for accidents
+df["accident"] = 0
+
+# defining weather conditions
+weather_condition = ["sunny", "fog", "rain", "snow"]
+
+#initialization of weather condition
+df["weather"] = "sunny"
+
+#Extended time periods till midnight
+time_per = {
+    "early_morning": (0*60, 6*60),
+    "morning_rush": (6*60, 9*60),
+    "midday": (9*60, 12*60),
+    "afternoon": (12*60, 16*60),
+    "evening_rush": (16*60, 19*60),
+    "night": (19*60, 24*60)
+}
+
+#Reference data
+df.to_csv("reference_data.csv", index=False)
+print("Reference data saved to CSV file.")
+
+#Number of observations (dummy)
+num_records = 10000
+
+# Empty list for the generated observation
+generated_records = []
+
+#Range of different traffic density ranges (Not in the datase)
+trafficDensity_range = {
+    "early_morning": (5, 20),
+    "morning_rush": (40, 85),
+    "midday": (20, 50),
+    "afternoon": (25, 60),
+    "evening_rush": (45, 90),
+    "night": (10, 35)
+}
+
+#Set multipliers in order to see how weather effects travel time within the simulation
+weatherImpact_mult = {
+    "sunny": 1.0,
+    "fog": 1.25,
+    "rain": 1.40,
+    "snow": 2.0
+}
+
+# Multipliers for accident impact for travel time
+accidentImpact_mult = {
+    0: 1.0, # No accident
+    1: 1.25, # Minor accident
+    2: 1.50, # Moderate accident
+    3: 2.00, # Severe accident
+    4: 3.00  # Critical accident
+}
+
+#Probabilities of accident severity
+accident_levels = [0,1,2,3,4]
+
+accident_prob = [0.90,0.05,0.03,0.015,0.005]
+
+#Define traffic sensivity coefficient
+traffic_coefficient = 0.015
+
+#Base for calculating travel time under ideal conditions
+base_speed = 50  # km/h
+
+# Function for the calculated simulated travel time
+def calculate_travel_time(road_distance, traffic_density, weather_condition, accident_severity):
+
+    # Calculate the base travel time under ideal conditions
+    base_travel = (road_distance / base_speed * 60)  # Convert to minutes
+
+    # Apply traffic density impact
+    traffic_impact = traffic_density * traffic_coefficient
+    travel_time = base_travel * (1 + traffic_impact)
+
+    # Apply weather impact
+    weather_multiplier = weatherImpact_mult.get(weather_condition, 1.0)
+    travel_time *= weather_multiplier
+
+    # Apply accident impact
+    accident_multiplier = accidentImpact_mult.get(accident_severity, 1.0)
+    travel_time *= accident_multiplier
+
+    #Random variation of to simulate uncertainty
+    noise = np.random.normal(0,0.2)
+    travel_time += noise
+
+    # Positive travel time
+    return round(max(0.1, travel_time), 2)
+## Artificial generated dataset
+
+for i in range(num_records):
+    road_id = np.random.choice(list(road_distances.keys()))
