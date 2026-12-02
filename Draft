@@ -1,0 +1,60 @@
+import pandas as pd
+import numpy as np
+import statsmodels.formula.api as smf
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# Load the generated data set
+df = pd.read_csv("generated_data.csv")
+
+# Display the dataset
+print(df.head(10))
+
+# Dimensions of the data set
+print("Dimensions of the dataset:", df.shape)
+
+# Defining the independent Variables
+X = df[["distance_km", "traffic_density", "Weather", "Accident_Severity", "time_period"]]
+
+Y = df["Travel_Time_Min"]
+
+# Splitting the dataset into training and testing sets 
+train_data, test_dataset = train_test_split(
+    df,
+    test_size = 0.30,
+    random_state = 42
+)
+
+# checking the size of datasets
+print(len(train_data))
+print(len(test_dataset))
+
+# Model 1 - Standard Linear regression
+model1 = smf.ols(
+    formula="""
+    Travel_Time_Min ~ distance_km
+    + traffic_density
+    + C(Weather, Treatment(reference="sunny"))
+    + C(Accident_Severity, Treatment(reference=0))
+    + C(time_period, Treatment(reference="early_morning"))
+    """,
+    data=train_data
+).fit()
+
+print(model1.summary())
+
+# Model 2 - Linear regression with conditions
+# Model 2 - Multiple Linear Regression with Interaction Terms
+model2 = smf.ols(
+    formula="""
+    Travel_Time_Min ~ distance_km
+    * traffic_density
+    * C(Weather, Treatment(reference="sunny"))
+    * C(Accident_Severity, Treatment(reference=0))
+    + C(time_period, Treatment(reference="early_morning"))
+    """,
+    data=train_data
+).fit()
+print(model2.summary())
