@@ -1,0 +1,3951 @@
+{
+  "small_reference_scenarios": [
+    {
+      "scenario": "light_traffic",
+      "description": "Low overall travel times; a small increase begins at 08:05 on B->D and C->D.",
+      "network": "small_demo",
+      "time_units": "minutes after 08:00",
+      "start": "S",
+      "destination": "D",
+      "departure_min": 3.0,
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "S"
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "A",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.25
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "normal_traffic",
+      "description": "Baseline travel times; B->D and C->D become slower at 08:05.",
+      "network": "small_demo",
+      "time_units": "minutes after 08:00",
+      "start": "S",
+      "destination": "D",
+      "departure_min": 3.0,
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "S"
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "A",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "heavy_traffic",
+      "description": "Higher baseline travel times and a larger 08:05 increase on B->D and C->D.",
+      "network": "small_demo",
+      "time_units": "minutes after 08:00",
+      "start": "S",
+      "destination": "D",
+      "departure_min": 3.0,
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "S"
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "A",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 6.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.5
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 7.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 6.0
+            }
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 7.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "mid_trip_congestion",
+      "description": "B->D rises from 2 to 8 minutes at 08:05 while alternate roads remain stable.",
+      "network": "small_demo",
+      "time_units": "minutes after 08:00",
+      "start": "S",
+      "destination": "D",
+      "departure_min": 3.0,
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "S"
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "A",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 8.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "fifo_road_closure",
+      "description": "B->D is closed from 08:05 to 08:09; vehicles reaching it queue until reopening.",
+      "network": "small_demo",
+      "time_units": "minutes after 08:00",
+      "start": "S",
+      "destination": "D",
+      "departure_min": 3.0,
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "S"
+      ],
+      "edges": [
+        {
+          "from": "S",
+          "to": "A",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "S",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ],
+          "closure": {
+            "closed_from_min": 5.0,
+            "reopens_at_min": 9.0,
+            "free_flow_min": 2.0,
+            "behavior": "wait_at_edge_entrance_until_open"
+          }
+        },
+        {
+          "from": "S",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "larger_grid_scenarios": [
+    {
+      "scenario": "light_traffic",
+      "description": "Low overall travel times with a small increase on central roads at 08:05.",
+      "network": "grid_5x5",
+      "time_units": "minutes after 08:00",
+      "start": "I0_0",
+      "destination": "I4_4",
+      "departure_min": 3.0,
+      "nodes": [
+        "I0_0",
+        "I0_1",
+        "I0_2",
+        "I0_3",
+        "I0_4",
+        "I1_0",
+        "I1_1",
+        "I1_2",
+        "I1_3",
+        "I1_4",
+        "I2_0",
+        "I2_1",
+        "I2_2",
+        "I2_3",
+        "I2_4",
+        "I3_0",
+        "I3_1",
+        "I3_2",
+        "I3_3",
+        "I3_4",
+        "I4_0",
+        "I4_1",
+        "I4_2",
+        "I4_3",
+        "I4_4"
+      ],
+      "edges": [
+        {
+          "from": "I0_0",
+          "to": "I0_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I0_0",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I0_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I0_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I0_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I0_4",
+          "to": "I1_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I1_0",
+          "to": "I2_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I2_4",
+          "to": "I3_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I3_0",
+          "to": "I4_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.875
+            }
+          ]
+        },
+        {
+          "from": "I4_0",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I4_1",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I4_2",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        },
+        {
+          "from": "I4_3",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "normal_traffic",
+      "description": "Baseline travel times with moderate congestion beginning on central roads at 08:05.",
+      "network": "grid_5x5",
+      "time_units": "minutes after 08:00",
+      "start": "I0_0",
+      "destination": "I4_4",
+      "departure_min": 3.0,
+      "nodes": [
+        "I0_0",
+        "I0_1",
+        "I0_2",
+        "I0_3",
+        "I0_4",
+        "I1_0",
+        "I1_1",
+        "I1_2",
+        "I1_3",
+        "I1_4",
+        "I2_0",
+        "I2_1",
+        "I2_2",
+        "I2_3",
+        "I2_4",
+        "I3_0",
+        "I3_1",
+        "I3_2",
+        "I3_3",
+        "I3_4",
+        "I4_0",
+        "I4_1",
+        "I4_2",
+        "I4_3",
+        "I4_4"
+      ],
+      "edges": [
+        {
+          "from": "I0_0",
+          "to": "I0_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_0",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I0_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I0_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I0_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_4",
+          "to": "I1_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_0",
+          "to": "I2_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 4.0
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_4",
+          "to": "I3_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_0",
+          "to": "I4_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I4_0",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_1",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_2",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_3",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "heavy_traffic",
+      "description": "Higher travel times with a larger congestion increase on central roads at 08:05.",
+      "network": "grid_5x5",
+      "time_units": "minutes after 08:00",
+      "start": "I0_0",
+      "destination": "I4_4",
+      "departure_min": 3.0,
+      "nodes": [
+        "I0_0",
+        "I0_1",
+        "I0_2",
+        "I0_3",
+        "I0_4",
+        "I1_0",
+        "I1_1",
+        "I1_2",
+        "I1_3",
+        "I1_4",
+        "I2_0",
+        "I2_1",
+        "I2_2",
+        "I2_3",
+        "I2_4",
+        "I3_0",
+        "I3_1",
+        "I3_2",
+        "I3_3",
+        "I3_4",
+        "I4_0",
+        "I4_1",
+        "I4_2",
+        "I4_3",
+        "I4_4"
+      ],
+      "edges": [
+        {
+          "from": "I0_0",
+          "to": "I0_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I0_0",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I0_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I0_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I0_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I0_4",
+          "to": "I1_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I1_0",
+          "to": "I2_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 7.0
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 7.0
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I2_4",
+          "to": "I3_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I3_0",
+          "to": "I4_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.75
+            }
+          ]
+        },
+        {
+          "from": "I4_0",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I4_1",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I4_2",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        },
+        {
+          "from": "I4_3",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "mid_trip_congestion",
+      "description": "One central road rises from 2 to 8 minutes at 08:05; alternate grid routes remain available.",
+      "network": "grid_5x5",
+      "time_units": "minutes after 08:00",
+      "start": "I0_0",
+      "destination": "I4_4",
+      "departure_min": 3.0,
+      "nodes": [
+        "I0_0",
+        "I0_1",
+        "I0_2",
+        "I0_3",
+        "I0_4",
+        "I1_0",
+        "I1_1",
+        "I1_2",
+        "I1_3",
+        "I1_4",
+        "I2_0",
+        "I2_1",
+        "I2_2",
+        "I2_3",
+        "I2_4",
+        "I3_0",
+        "I3_1",
+        "I3_2",
+        "I3_3",
+        "I3_4",
+        "I4_0",
+        "I4_1",
+        "I4_2",
+        "I4_3",
+        "I4_4"
+      ],
+      "edges": [
+        {
+          "from": "I0_0",
+          "to": "I0_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_0",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I0_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I0_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I0_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_4",
+          "to": "I1_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_0",
+          "to": "I2_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            },
+            {
+              "start_min": 5.0,
+              "travel_min": 8.0
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_4",
+          "to": "I3_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_0",
+          "to": "I4_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I4_0",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_1",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_2",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_3",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "fifo_road_closure",
+      "description": "One central road is closed from 08:05 to 08:09; arrivals queue at its entrance.",
+      "network": "grid_5x5",
+      "time_units": "minutes after 08:00",
+      "start": "I0_0",
+      "destination": "I4_4",
+      "departure_min": 3.0,
+      "nodes": [
+        "I0_0",
+        "I0_1",
+        "I0_2",
+        "I0_3",
+        "I0_4",
+        "I1_0",
+        "I1_1",
+        "I1_2",
+        "I1_3",
+        "I1_4",
+        "I2_0",
+        "I2_1",
+        "I2_2",
+        "I2_3",
+        "I2_4",
+        "I3_0",
+        "I3_1",
+        "I3_2",
+        "I3_3",
+        "I3_4",
+        "I4_0",
+        "I4_1",
+        "I4_2",
+        "I4_3",
+        "I4_4"
+      ],
+      "edges": [
+        {
+          "from": "I0_0",
+          "to": "I0_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_0",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I0_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_1",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I0_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_2",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I0_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I0_3",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I0_4",
+          "to": "I1_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I1_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_0",
+          "to": "I2_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I1_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_1",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I1_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_2",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I1_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I1_3",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I1_4",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I2_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_0",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I2_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_1",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_2",
+          "to": "I2_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ],
+          "closure": {
+            "closed_from_min": 5.0,
+            "reopens_at_min": 9.0,
+            "free_flow_min": 2.0,
+            "behavior": "wait_at_edge_entrance_until_open"
+          }
+        },
+        {
+          "from": "I2_2",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I2_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I2_3",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I2_4",
+          "to": "I3_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I3_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_0",
+          "to": "I4_0",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I3_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_1",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I3_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_2",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I3_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I3_3",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I3_4",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.5
+            }
+          ]
+        },
+        {
+          "from": "I4_0",
+          "to": "I4_1",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_1",
+          "to": "I4_2",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_2",
+          "to": "I4_3",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        },
+        {
+          "from": "I4_3",
+          "to": "I4_4",
+          "profile": [
+            {
+              "start_min": 0.0,
+              "travel_min": 2.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backtracking_scale_test": {
+    "scenario": "backtracking_grid_scale_test",
+    "description": "8x8 one-way grid for a capped backtracking comparison.",
+    "network": "grid_8x8",
+    "time_units": "minutes after 08:00",
+    "start": "I0_0",
+    "destination": "I7_7",
+    "departure_min": 3.0,
+    "nodes": [
+      "I0_0",
+      "I0_1",
+      "I0_2",
+      "I0_3",
+      "I0_4",
+      "I0_5",
+      "I0_6",
+      "I0_7",
+      "I1_0",
+      "I1_1",
+      "I1_2",
+      "I1_3",
+      "I1_4",
+      "I1_5",
+      "I1_6",
+      "I1_7",
+      "I2_0",
+      "I2_1",
+      "I2_2",
+      "I2_3",
+      "I2_4",
+      "I2_5",
+      "I2_6",
+      "I2_7",
+      "I3_0",
+      "I3_1",
+      "I3_2",
+      "I3_3",
+      "I3_4",
+      "I3_5",
+      "I3_6",
+      "I3_7",
+      "I4_0",
+      "I4_1",
+      "I4_2",
+      "I4_3",
+      "I4_4",
+      "I4_5",
+      "I4_6",
+      "I4_7",
+      "I5_0",
+      "I5_1",
+      "I5_2",
+      "I5_3",
+      "I5_4",
+      "I5_5",
+      "I5_6",
+      "I5_7",
+      "I6_0",
+      "I6_1",
+      "I6_2",
+      "I6_3",
+      "I6_4",
+      "I6_5",
+      "I6_6",
+      "I6_7",
+      "I7_0",
+      "I7_1",
+      "I7_2",
+      "I7_3",
+      "I7_4",
+      "I7_5",
+      "I7_6",
+      "I7_7"
+    ],
+    "edges": [
+      {
+        "from": "I0_0",
+        "to": "I0_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_0",
+        "to": "I1_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_1",
+        "to": "I0_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_1",
+        "to": "I1_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_2",
+        "to": "I0_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_2",
+        "to": "I1_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_3",
+        "to": "I0_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_3",
+        "to": "I1_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_4",
+        "to": "I0_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_4",
+        "to": "I1_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_5",
+        "to": "I0_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_5",
+        "to": "I1_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_6",
+        "to": "I0_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I0_6",
+        "to": "I1_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I0_7",
+        "to": "I1_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_1",
+        "to": "I1_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_0",
+        "to": "I2_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_2",
+        "to": "I1_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_1",
+        "to": "I2_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_3",
+        "to": "I1_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_2",
+        "to": "I2_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_4",
+        "to": "I1_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_3",
+        "to": "I2_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_5",
+        "to": "I1_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_4",
+        "to": "I2_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_6",
+        "to": "I1_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_5",
+        "to": "I2_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_7",
+        "to": "I1_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I1_6",
+        "to": "I2_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I1_7",
+        "to": "I2_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_0",
+        "to": "I2_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_0",
+        "to": "I3_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_1",
+        "to": "I2_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_1",
+        "to": "I3_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_2",
+        "to": "I2_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_2",
+        "to": "I3_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_3",
+        "to": "I2_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_3",
+        "to": "I3_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_4",
+        "to": "I2_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_4",
+        "to": "I3_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_5",
+        "to": "I2_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_5",
+        "to": "I3_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_6",
+        "to": "I2_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I2_6",
+        "to": "I3_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I2_7",
+        "to": "I3_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_1",
+        "to": "I3_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_0",
+        "to": "I4_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_2",
+        "to": "I3_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_1",
+        "to": "I4_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_3",
+        "to": "I3_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_2",
+        "to": "I4_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_4",
+        "to": "I3_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_3",
+        "to": "I4_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_5",
+        "to": "I3_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_4",
+        "to": "I4_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_6",
+        "to": "I3_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_5",
+        "to": "I4_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_7",
+        "to": "I3_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I3_6",
+        "to": "I4_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I3_7",
+        "to": "I4_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_0",
+        "to": "I4_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_0",
+        "to": "I5_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_1",
+        "to": "I4_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_1",
+        "to": "I5_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_2",
+        "to": "I4_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_2",
+        "to": "I5_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_3",
+        "to": "I4_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_3",
+        "to": "I5_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_4",
+        "to": "I4_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_4",
+        "to": "I5_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_5",
+        "to": "I4_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_5",
+        "to": "I5_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_6",
+        "to": "I4_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I4_6",
+        "to": "I5_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I4_7",
+        "to": "I5_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_1",
+        "to": "I5_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_0",
+        "to": "I6_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_2",
+        "to": "I5_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_1",
+        "to": "I6_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_3",
+        "to": "I5_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_2",
+        "to": "I6_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_4",
+        "to": "I5_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_3",
+        "to": "I6_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_5",
+        "to": "I5_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_4",
+        "to": "I6_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_6",
+        "to": "I5_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_5",
+        "to": "I6_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_7",
+        "to": "I5_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I5_6",
+        "to": "I6_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I5_7",
+        "to": "I6_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_0",
+        "to": "I6_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_0",
+        "to": "I7_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_1",
+        "to": "I6_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_1",
+        "to": "I7_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_2",
+        "to": "I6_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_2",
+        "to": "I7_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_3",
+        "to": "I6_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_3",
+        "to": "I7_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_4",
+        "to": "I6_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_4",
+        "to": "I7_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_5",
+        "to": "I6_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_5",
+        "to": "I7_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_6",
+        "to": "I6_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I6_6",
+        "to": "I7_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I6_7",
+        "to": "I7_7",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.5
+          }
+        ]
+      },
+      {
+        "from": "I7_1",
+        "to": "I7_0",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_2",
+        "to": "I7_1",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_3",
+        "to": "I7_2",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_4",
+        "to": "I7_3",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_5",
+        "to": "I7_4",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_6",
+        "to": "I7_5",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      },
+      {
+        "from": "I7_7",
+        "to": "I7_6",
+        "profile": [
+          {
+            "start_min": 0.0,
+            "travel_min": 2.0
+          }
+        ]
+      }
+    ]
+  }
+}
