@@ -150,7 +150,71 @@ def calculate_travel_time(road_distance, traffic_density, weather_condition, acc
 
     # Positive travel time
     return round(max(0.1, travel_time), 2)
-## Artificial generated dataset
 
+## Artificial generated dataset
 for i in range(num_records):
+    # Randomly selects a road path
     road_id = np.random.choice(list(road_distances.keys()))
+
+    # Retrieves the road distance of the selected road
+    road_distance = road_distances[road_id]
+
+    # Random selection of time of day
+    time_of_day = np.random.randint(0,1440)
+
+    for period, (start, end) in time_per.items():
+        if start <= time_of_day < end:
+            time_period = period
+            break
+
+    # Generates traffic density based on the time
+    min_density, max_density = trafficDensity_range[time_period]
+    rand_traffic_density = np.random.randint(min_density, max_density + 1)
+
+    # Randomly selects a weather condition
+    rand_Weather = np.random.choice(weather_condition)
+
+    # Randomly selects the accident serverity
+    accident_severity = np.random.choice(accident_levels, p=accident_prob)
+
+    # Determining if an accident is present or not
+    accident = int(accident_severity > 0)
+
+    travel_time_min = calculate_travel_time(
+        road_distance,
+        rand_traffic_density,
+        rand_Weather,
+        accident_severity
+    )
+
+    # Generate stored observations below
+    generated_records.append({
+        "road_id": road_id,
+        "distance_km": road_distance,
+        "time_of_day": time_of_day,
+        "time_period": time_period,
+        "traffic_density": rand_traffic_density,
+        "Weather": rand_Weather,
+        "Accident": accident,
+        "Accident_Severity": accident_severity,
+        "Travel_Time_Min": travel_time_min
+    })
+
+# Convert generated observations into a Data frame
+generated_df = pd.DataFrame(generated_records)
+
+# Display the generated data set
+print(generated_df.head(10))
+
+# Diplay total generated observations
+print("\nTotal generated observations:", len(generated_df))
+
+# TEST FOR MISSING VALUES ( CAN BE REMOVED LATER)
+print("\nMissing values in each column:")
+print(generated_df.isnull().sum())
+
+# Exporting the genrated data into a CSV file
+generated_df.to_csv("generated_data.csv", index=False)
+
+# confirmation checkpoint that prints if the data set is saved
+print("\nData set saved to 'generated_data.csv'")
