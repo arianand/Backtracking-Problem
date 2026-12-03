@@ -1,0 +1,4 @@
+input_csv,scenario,start,destination,departure_minute,node_count,directed_edge_count,repeats,algorithm,path,arrival_minute,runtime_median_seconds,runtime_samples_seconds,heap_pushes,heap_pops,settled_nodes,edge_scans,feasible_edge_checks,successful_relaxations,snapshot_route_cost_min,recursive_calls,recursive_calls_attempted,complete
+scenario_case_csvs/baseline_small.csv,,S,D,483.0,5,8,5,time_dependent_dijkstra,S->B->D,492.59999999999997,2.9400005587376654e-05,0.000100900;0.000035800;0.000026100;0.000029400;0.000022500,6,5,5,8,8,5,,,,
+scenario_case_csvs/baseline_small.csv,,S,D,483.0,5,8,5,static_dijkstra_replay,S->B->D,492.59999999999997,2.400000812485814e-05,0.000048800;0.000028400;0.000022200;0.000024000;0.000018900,6,5,5,8,8,5,9.6,,,
+scenario_case_csvs/baseline_small.csv,,S,D,483.0,5,8,5,backtracking,S->B->D,492.59999999999997,2.9699993319809437e-05,0.000059800;0.000050100;0.000029700;0.000027000;0.000026700,,,,12,12,,,13,12,True
